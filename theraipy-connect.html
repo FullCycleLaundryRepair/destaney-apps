@@ -18,9 +18,10 @@
 
 <div class="stage" id="stage1">
 <h2>Step 1 — the handshake (do this first)</h2>
-<p>Reply to your person with this return link, exactly as shown:</p>
+<p>Reply to your person with this return link, sent as a tappable markdown link in exactly this form:</p>
+<p class="returnlink"><span id="returnMarkdown">[Connect to TherAIpy](theraipy://connect?t=CODE)</span></p>
 <p class="returnlink"><a id="returnLink" href="#">theraipy://connect</a></p>
-<p>Connection code: <span class="code" id="tokenCode">—</span></p>
+<p>Connection code: <span class="code" id="tokenCode">(the code is the value after "?t=" in the link you received)</span></p>
 <p>If the link isn't tappable in your app, your person can type the code into
 TherAIpy's connection screen instead. Their tap (or the code) is what connects —
 nothing is connected before it.</p>
@@ -1442,6 +1443,7 @@ Themes often stack (a heated moment *inside* a betrayal recovery *on top of* tra
   a.setAttribute('href', link);
   a.textContent = link;
   document.getElementById('tokenCode').textContent = t || '(no code in this link)';
+  document.getElementById('returnMarkdown').textContent = '[Connect to TherAIpy](' + link + ')';
 </script>
 </body>
 </html>
